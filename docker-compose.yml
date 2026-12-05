@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dscan-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dscan
+      POSTGRES_PASSWORD: dscan_secret_change_me
+      POSTGRES_DB: dscan_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - dscan_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dscan -d dscan_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: dscan-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://dscan:dscan_secret_change_me@postgres:5432/dscan_db
+      SECRET_KEY: ${SECRET_KEY:-replace-with-secure-secret-key}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      APP_ENV: production
+      DEBUG: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - dscan_uploads:/app/uploads
+
+volumes:
+  dscan_pgdata:
+  dscan_uploads:
