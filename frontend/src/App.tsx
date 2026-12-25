@@ -22,7 +22,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0B1120] flex items-center justify-center text-sm text-[#94A3B8]">
+      <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center text-sm text-[#64748B]">
         Verifying session...
       </div>
     );

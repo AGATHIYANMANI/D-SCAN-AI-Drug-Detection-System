@@ -267,7 +267,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
     <Card className="border-[#3B82F6]/30">
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2.5">
-          <h2 className="text-sm font-semibold text-[#F8FAFC]">
+          <h2 className="text-sm font-semibold text-[#0F172A]">
             Direct Hardware Connection Bridge (USB Serial &amp; Bluetooth LE)
           </h2>
           {session ? (
@@ -278,14 +278,14 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
         </div>
 
         {/* Transport Selector Tabs */}
-        <div className="inline-flex rounded-lg border border-[#233554] bg-[#0B1120] p-0.5">
+        <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-0.5">
           <button
             type="button"
             onClick={() => setMode("usb")}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === "usb"
                 ? "bg-[#3B82F6] text-white"
-                : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                : "text-[#64748B] hover:text-[#0F172A]"
             }`}
           >
             <Usb className="w-3.5 h-3.5" /> USB Serial Port
@@ -296,7 +296,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === "bluetooth"
                 ? "bg-[#3B82F6] text-white"
-                : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                : "text-[#64748B] hover:text-[#0F172A]"
             }`}
           >
             <Bluetooth className="w-3.5 h-3.5" /> Bluetooth (BLE)
@@ -308,7 +308,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
         {/* Target Device & Sample Binding */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="text-[#94A3B8] block mb-1">Bind to Registered Device</label>
+            <label className="text-[#64748B] block mb-1">Bind to Registered Device</label>
             <Select value={selectedDeviceCode} onChange={(e) => setSelectedDeviceCode(e.target.value)}>
               {devices.map((d) => (
                 <option key={d.id} value={d.device_code}>
@@ -319,7 +319,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
           </div>
 
           <div>
-            <label className="text-[#94A3B8] block mb-1">Target Sample ID for Incoming Scans</label>
+            <label className="text-[#64748B] block mb-1">Target Sample ID for Incoming Scans</label>
             <Select value={targetSampleId} onChange={(e) => setTargetSampleId(e.target.value)}>
               <option value="">Select Sample ID...</option>
               {samples.map((s) => (
@@ -331,12 +331,12 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
           </div>
 
           <div className="flex items-end pb-1.5">
-            <label className="inline-flex items-center gap-2 cursor-pointer text-[#CBD5E1]">
+            <label className="inline-flex items-center gap-2 cursor-pointer text-[#334155]">
               <input
                 type="checkbox"
                 checked={autoUpload}
                 onChange={(e) => setAutoUpload(e.target.checked)}
-                className="rounded border-[#233554] bg-[#0B1120] text-[#3B82F6]"
+                className="rounded border-[#E2E8F0] bg-[#FFFFFF] text-[#3B82F6]"
               />
               <span>Auto-upload parsed sensor frames to backend</span>
             </label>
@@ -345,13 +345,13 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
 
         {/* Mode-specific Controls */}
         {mode === "usb" ? (
-          <div className="rounded-xl border border-[#233554] bg-[#0B1120] p-4 space-y-3">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-                  <Usb className="w-4 h-4 text-[#60A5FA]" /> USB Serial Connection (Web Serial API)
+                <div className="font-semibold text-[#0F172A] flex items-center gap-1.5">
+                  <Usb className="w-4 h-4 text-[#2563EB]" /> USB Serial Connection (Web Serial API)
                 </div>
-                <p className="text-[11px] text-[#94A3B8] mt-0.5">
+                <p className="text-[11px] text-[#64748B] mt-0.5">
                   Connect portable SPE potentiostats via USB-C / USB-UART (CP210x, CH340, FTDI, ESP32, STM32).
                   {!usbSupported && " (Requires Chrome/Edge over HTTPS or localhost.)"}
                 </p>
@@ -383,13 +383,13 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-[#233554] bg-[#0B1120] p-4 space-y-3">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-semibold text-[#F8FAFC] flex items-center gap-1.5">
-                  <Bluetooth className="w-4 h-4 text-[#60A5FA]" /> Bluetooth Low Energy (Web Bluetooth GATT)
+                <div className="font-semibold text-[#0F172A] flex items-center gap-1.5">
+                  <Bluetooth className="w-4 h-4 text-[#2563EB]" /> Bluetooth Low Energy (Web Bluetooth GATT)
                 </div>
-                <p className="text-[11px] text-[#94A3B8] mt-0.5">
+                <p className="text-[11px] text-[#64748B] mt-0.5">
                   Pair wirelessly with BLE-enabled portable D-SCAN hardware (defaults to Nordic UART Service UUIDs).
                   {!bleSupported && " (Requires Chrome/Edge with Bluetooth adapter enabled.)"}
                 </p>
@@ -408,7 +408,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1">
               <div>
-                <label className="text-[11px] text-[#94A3B8] block mb-1">GATT Service UUID</label>
+                <label className="text-[11px] text-[#64748B] block mb-1">GATT Service UUID</label>
                 <Input
                   value={bleServiceUuid}
                   onChange={(e) => setBleServiceUuid(e.target.value)}
@@ -416,7 +416,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
                 />
               </div>
               <div>
-                <label className="text-[11px] text-[#94A3B8] block mb-1">TX Notify Characteristic UUID</label>
+                <label className="text-[11px] text-[#64748B] block mb-1">TX Notify Characteristic UUID</label>
                 <Input
                   value={bleTxUuid}
                   onChange={(e) => setBleTxUuid(e.target.value)}
@@ -424,7 +424,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
                 />
               </div>
               <div>
-                <label className="text-[11px] text-[#94A3B8] block mb-1">RX Write Characteristic UUID</label>
+                <label className="text-[11px] text-[#64748B] block mb-1">RX Write Characteristic UUID</label>
                 <Input
                   value={bleRxUuid}
                   onChange={(e) => setBleRxUuid(e.target.value)}
@@ -433,7 +433,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
               </div>
             </div>
 
-            <label className="inline-flex items-center gap-2 text-[11px] text-[#94A3B8] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-[11px] text-[#64748B] cursor-pointer">
               <input
                 type="checkbox"
                 checked={bleAcceptAll}
@@ -448,7 +448,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[#94A3B8] font-medium flex items-center gap-1.5">
+              <span className="text-[#64748B] font-medium flex items-center gap-1.5">
                 <Terminal className="w-3.5 h-3.5 text-[#3B82F6]" /> Live Device Stream Console
               </span>
               <Button size="sm" variant="outline" onClick={simulateHardwarePacket}>
@@ -456,7 +456,7 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
               </Button>
             </div>
 
-            <div className="h-36 overflow-y-auto rounded-lg border border-[#233554] bg-[#060A14] p-2.5 font-mono text-[11px] text-[#34D399] space-y-1">
+            <div className="h-36 overflow-y-auto rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 font-mono text-[11px] text-[#059669] space-y-1">
               {logs.length === 0 ? (
                 <div className="text-[#64748B]">
                   Waiting for USB Serial or Bluetooth LE connection. Expected newline-delimited JSON frames...
@@ -479,12 +479,12 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#233554] bg-[#0B1120] p-3.5 flex flex-col justify-between gap-3">
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-3.5 flex flex-col justify-between gap-3">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#F8FAFC]">Last Captured Sensor Frame</span>
+                <span className="font-semibold text-[#0F172A]">Last Captured Sensor Frame</span>
                 {lastPacket && (
-                  <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-[#3B82F6]/15 text-[#60A5FA]">
+                  <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded bg-[#3B82F6]/15 text-[#2563EB]">
                     {lastPacketIsSimulated ? "DEMO STREAM" : session?.transport || "HARDWARE"}
                   </span>
                 )}
@@ -498,20 +498,20 @@ export const HardwareBridgePanel: React.FC<HardwareBridgePanelProps> = ({
               ) : (
                 <div className="grid grid-cols-2 gap-2 mt-3 text-[11px]">
                   <div>
-                    <span className="text-[#94A3B8]">Peak Current:</span>{" "}
-                    <strong className="font-mono text-[#F8FAFC]">{lastPacket.peak_current} µA</strong>
+                    <span className="text-[#64748B]">Peak Current:</span>{" "}
+                    <strong className="font-mono text-[#0F172A]">{lastPacket.peak_current} µA</strong>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Peak Position:</span>{" "}
-                    <strong className="font-mono text-[#F8FAFC]">{lastPacket.peak_position} V</strong>
+                    <span className="text-[#64748B]">Peak Position:</span>{" "}
+                    <strong className="font-mono text-[#0F172A]">{lastPacket.peak_position} V</strong>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Optical Reading:</span>{" "}
-                    <strong className="font-mono text-[#F8FAFC]">{lastPacket.optical_reading} AU</strong>
+                    <span className="text-[#64748B]">Optical Reading:</span>{" "}
+                    <strong className="font-mono text-[#0F172A]">{lastPacket.optical_reading} AU</strong>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Data Quality:</span>{" "}
-                    <strong className="font-mono text-[#34D399]">
+                    <span className="text-[#64748B]">Data Quality:</span>{" "}
+                    <strong className="font-mono text-[#059669]">
                       {Math.round(lastPacket.data_quality_score * 100)}%
                     </strong>
                   </div>

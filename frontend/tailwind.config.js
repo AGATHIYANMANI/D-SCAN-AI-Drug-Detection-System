@@ -6,16 +6,16 @@ export default {
     extend: {
       colors: {
         dscan: {
-          bg: "#0B1120",
-          sidebar: "#111C32",
-          card: "#17243A",
-          border: "#233554",
+          bg: "#FFFFFF",
+          sidebar: "#FFFFFF",
+          card: "#FFFFFF",
+          border: "#E2E8F0",
           primary: "#3B82F6",
           success: "#10B981",
           warning: "#F59E0B",
           danger: "#EF4444",
-          text: "#F8FAFC",
-          muted: "#94A3B8",
+          text: "#0F172A",
+          muted: "#64748B",
         },
       },
       fontFamily: {

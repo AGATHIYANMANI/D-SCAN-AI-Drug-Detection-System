@@ -83,8 +83,8 @@ export const AIAnalysisPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#F8FAFC]">AI Screening Analysis</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-xl font-bold text-[#0F172A]">AI Screening Analysis</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Demonstration dual-modal ML inference service. Separates AI screening output from human review and laboratory confirmation.
           </p>
         </div>
@@ -137,36 +137,36 @@ export const AIAnalysisPage: React.FC = () => {
               <CardContent className="space-y-4 text-xs">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                   <div>
-                    <span className="text-[#94A3B8]">Sample ID</span>
+                    <span className="text-[#64748B]">Sample ID</span>
                     <p className="font-mono font-semibold text-sm mt-0.5">{activePred.sample_id}</p>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Model Score (Uncalibrated)</span>
+                    <span className="text-[#64748B]">Model Score (Uncalibrated)</span>
                     <p className="font-mono font-semibold text-sm mt-0.5">
                       {activePred.confidence_score != null ? `${activePred.confidence_score}%` : "N/A (Unknown)"}
                     </p>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Input Data Quality</span>
+                    <span className="text-[#64748B]">Input Data Quality</span>
                     <p className="mt-0.5">
                       <StatusPill status={activePred.input_data_quality} />
                     </p>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">AI Model Name</span>
+                    <span className="text-[#64748B]">AI Model Name</span>
                     <p className="font-medium mt-0.5">{activePred.model_name}</p>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Model Version</span>
+                    <span className="text-[#64748B]">Model Version</span>
                     <p className="font-mono mt-0.5">{activePred.model_version}</p>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Prediction Timestamp</span>
+                    <span className="text-[#64748B]">Prediction Timestamp</span>
                     <p className="mt-0.5">{formatDateTime(activePred.prediction_timestamp, user?.timezone)}</p>
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-3 flex items-start gap-2.5 text-[#FDE68A]">
+                <div className="rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-3 flex items-start gap-2.5 text-[#92400E]">
                   <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
                   <div>
                     <strong>Score Interpretation Notice:</strong> {activePred.disclaimer}
@@ -174,15 +174,15 @@ export const AIAnalysisPage: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="rounded-lg border border-[#233554] bg-[#0B1120] p-3">
-                    <div className="font-semibold text-[#60A5FA] mb-2">Electrochemical Features</div>
-                    <pre className="text-[11px] font-mono text-[#CBD5E1] overflow-x-auto">
+                  <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-3">
+                    <div className="font-semibold text-[#2563EB] mb-2">Electrochemical Features</div>
+                    <pre className="text-[11px] font-mono text-[#334155] overflow-x-auto">
                       {JSON.stringify(activePred.electrochemical_features, null, 2)}
                     </pre>
                   </div>
-                  <div className="rounded-lg border border-[#233554] bg-[#0B1120] p-3">
+                  <div className="rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-3">
                     <div className="font-semibold text-[#10B981] mb-2">Optical Features</div>
-                    <pre className="text-[11px] font-mono text-[#CBD5E1] overflow-x-auto">
+                    <pre className="text-[11px] font-mono text-[#334155] overflow-x-auto">
                       {JSON.stringify(activePred.optical_features, null, 2)}
                     </pre>
                   </div>
@@ -197,13 +197,13 @@ export const AIAnalysisPage: React.FC = () => {
                 <StatusPill status={activePred.human_review_status} />
               </CardHeader>
               <CardContent className="space-y-3 text-xs">
-                <p className="text-[#94A3B8]">
+                <p className="text-[#64748B]">
                   Forensic Officers validate sensor quality and triage preliminary AI output. Final identification requires <strong>3. Laboratory Confirmation</strong>.
                 </p>
                 {activePred.human_reviewed_by && (
-                  <div className="rounded-lg bg-[#0B1120] border border-[#233554] p-2.5">
-                    <div className="text-[#94A3B8]">Reviewed by {activePred.human_reviewed_by}</div>
-                    <div className="text-[#CBD5E1] mt-1">{activePred.human_review_notes}</div>
+                  <div className="rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] p-2.5">
+                    <div className="text-[#64748B]">Reviewed by {activePred.human_reviewed_by}</div>
+                    <div className="text-[#334155] mt-1">{activePred.human_review_notes}</div>
                   </div>
                 )}
 
@@ -234,7 +234,7 @@ export const AIAnalysisPage: React.FC = () => {
             </CardHeader>
             <CardContent className="overflow-x-auto p-0">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#111C32] text-[#94A3B8] border-b border-[#233554]">
+                <thead className="bg-[#F8FAFC] text-[#64748B] border-b border-[#E2E8F0]">
                   <tr>
                     <th className="px-4 py-2.5">Model Name</th>
                     <th className="px-4 py-2.5">Version</th>
@@ -245,10 +245,10 @@ export const AIAnalysisPage: React.FC = () => {
                 </thead>
                 <tbody>
                   {models.map((m) => (
-                    <tr key={m.id} className="border-b border-[#233554]/60">
+                    <tr key={m.id} className="border-b border-[#E2E8F0]/60">
                       <td className="px-4 py-2.5 font-medium">{m.model_name}</td>
                       <td className="px-4 py-2.5 font-mono">{m.version}</td>
-                      <td className="px-4 py-2.5 text-[#94A3B8]">{m.algorithm}</td>
+                      <td className="px-4 py-2.5 text-[#64748B]">{m.algorithm}</td>
                       <td className="px-4 py-2.5"><StatusPill status={m.validation_status} /></td>
                       <td className="px-4 py-2.5">{m.is_active ? "Yes" : "No"}</td>
                     </tr>

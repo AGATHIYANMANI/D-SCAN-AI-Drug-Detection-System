@@ -94,7 +94,7 @@ export const TestDetailPage: React.FC = () => {
   }
 
   if (!detail) {
-    return <div className="text-sm text-[#94A3B8]">Test record not found.</div>;
+    return <div className="text-sm text-[#64748B]">Test record not found.</div>;
   }
 
   const sample = detail.sample_details;
@@ -103,16 +103,16 @@ export const TestDetailPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link to="/tests" className="p-2 rounded-lg border border-[#233554] bg-[#17243A] text-[#94A3B8] hover:text-white">
+          <Link to="/tests" className="p-2 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] text-[#64748B] hover:text-[#0F172A]">
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold font-mono text-[#F8FAFC]">{detail.sample_id}</h1>
+              <h1 className="text-xl font-bold font-mono text-[#0F172A]">{detail.sample_id}</h1>
               <ScreeningBadge result={detail.screening_result} />
               <DemoBadge isDemo={detail.is_demo} />
             </div>
-            <p className="text-xs text-[#94A3B8] mt-0.5">
+            <p className="text-xs text-[#64748B] mt-0.5">
               Case {detail.case_number} · Test Date: {formatDateTime(detail.test_date, user?.timezone)}
             </p>
           </div>
@@ -148,38 +148,38 @@ export const TestDetailPage: React.FC = () => {
           </CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <span className="text-[#94A3B8]">Reference Number</span>
+              <span className="text-[#64748B]">Reference Number</span>
               <p className="font-mono font-semibold mt-0.5">{sample?.sample_reference_number}</p>
             </div>
             <div>
-              <span className="text-[#94A3B8]">Registering Officer</span>
+              <span className="text-[#64748B]">Registering Officer</span>
               <p className="font-medium mt-0.5">{sample?.officer_name} ({sample?.officer_badge})</p>
             </div>
             <div>
-              <span className="text-[#94A3B8]">Collection Location</span>
+              <span className="text-[#64748B]">Collection Location</span>
               <p className="font-medium mt-0.5">{sample?.collection_location}</p>
             </div>
             <div>
-              <span className="text-[#94A3B8]">GPS Coordinates</span>
+              <span className="text-[#64748B]">GPS Coordinates</span>
               <p className="font-mono mt-0.5">
                 {sample?.gps_latitude != null ? `${sample.gps_latitude}, ${sample.gps_longitude}` : "Not recorded"}
               </p>
             </div>
             <div>
-              <span className="text-[#94A3B8]">Assigned Device / SPE Strip</span>
+              <span className="text-[#64748B]">Assigned Device / SPE Strip</span>
               <p className="font-mono mt-0.5">
                 {detail.device_id} · {sample?.sensor_strip_id || "No Strip ID"}
               </p>
             </div>
             <div>
-              <span className="text-[#94A3B8]">Lab Confirmation Status</span>
+              <span className="text-[#64748B]">Lab Confirmation Status</span>
               <p className="mt-1">
                 <StatusPill status={detail.lab_confirmation_status} />
               </p>
             </div>
             <div className="sm:col-span-2">
-              <span className="text-[#94A3B8]">Description</span>
-              <p className="mt-0.5 text-[#CBD5E1]">{sample?.sample_description}</p>
+              <span className="text-[#64748B]">Description</span>
+              <p className="mt-0.5 text-[#334155]">{sample?.sample_description}</p>
             </div>
           </CardContent>
         </Card>
@@ -190,7 +190,7 @@ export const TestDetailPage: React.FC = () => {
             <h2 className="text-sm font-semibold">Administrative Workflow Status</h2>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <p className="text-[#94A3B8]">
+            <p className="text-[#64748B]">
               Administrative status is kept separate from AI screening classification and supports Failed / Retest Required handling.
             </p>
             <Select value={wfStatus} onChange={(e) => setWfStatus(e.target.value)}>
@@ -228,24 +228,24 @@ export const TestDetailPage: React.FC = () => {
             {detail.sensor_reading ? (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <span className="text-[#94A3B8]">Peak Current</span>
+                  <span className="text-[#64748B]">Peak Current</span>
                   <p className="font-mono font-semibold text-sm mt-0.5">{detail.sensor_reading.peak_current} µA</p>
                 </div>
                 <div>
-                  <span className="text-[#94A3B8]">Peak Position</span>
+                  <span className="text-[#64748B]">Peak Position</span>
                   <p className="font-mono font-semibold text-sm mt-0.5">{detail.sensor_reading.peak_position} V</p>
                 </div>
                 <div>
-                  <span className="text-[#94A3B8]">Optical Reading</span>
+                  <span className="text-[#64748B]">Optical Reading</span>
                   <p className="font-mono font-semibold text-sm mt-0.5">{detail.sensor_reading.optical_reading} AU</p>
                 </div>
                 <div>
-                  <span className="text-[#94A3B8]">Signal Quality</span>
+                  <span className="text-[#64748B]">Signal Quality</span>
                   <p className="mt-0.5"><StatusPill status={detail.sensor_reading.data_quality_status} /></p>
                 </div>
               </div>
             ) : (
-              <p className="text-[#94A3B8]">No sensor reading uploaded yet for this test.</p>
+              <p className="text-[#64748B]">No sensor reading uploaded yet for this test.</p>
             )}
           </CardContent>
         </Card>
@@ -259,30 +259,30 @@ export const TestDetailPage: React.FC = () => {
             {detail.ai_prediction ? (
               <>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#94A3B8]">Model Prediction</span>
+                  <span className="text-[#64748B]">Model Prediction</span>
                   <ScreeningBadge result={detail.ai_prediction.screening_classification} />
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#94A3B8]">Score (Uncalibrated)</span>
+                  <span className="text-[#64748B]">Score (Uncalibrated)</span>
                   <span className="font-mono">
                     {detail.ai_prediction.confidence_score != null ? `${detail.ai_prediction.confidence_score}%` : "N/A"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#94A3B8]">Human Review</span>
+                  <span className="text-[#64748B]">Human Review</span>
                   <StatusPill status={detail.ai_prediction.human_review_status} />
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-[#233554]">
-                  <Link to="/evidence" className="text-[#60A5FA] hover:underline inline-flex items-center gap-1">
+                <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0]">
+                  <Link to="/evidence" className="text-[#2563EB] hover:underline inline-flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5" /> Inspect Evidence Hash
                   </Link>
-                  <Link to="/lab-confirmation" className="text-[#60A5FA] hover:underline inline-flex items-center gap-1">
+                  <Link to="/lab-confirmation" className="text-[#2563EB] hover:underline inline-flex items-center gap-1">
                     <FlaskConical className="w-3.5 h-3.5" /> Lab Confirmation
                   </Link>
                 </div>
               </>
             ) : (
-              <p className="text-[#94A3B8]">No AI inference executed yet.</p>
+              <p className="text-[#64748B]">No AI inference executed yet.</p>
             )}
           </CardContent>
         </Card>

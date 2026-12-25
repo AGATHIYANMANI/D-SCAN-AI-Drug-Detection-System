@@ -4,7 +4,7 @@ import { cn } from "@/utils/format";
 export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
   <div
     className={cn(
-      "rounded-xl border border-[#233554] bg-[#17243A] shadow-sm",
+      "rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-sm",
       className
     )}
     {...props}
@@ -12,7 +12,7 @@ export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className
 );
 
 export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
-  <div className={cn("px-5 py-4 border-b border-[#233554]/80 flex items-center justify-between gap-3", className)} {...props} />
+  <div className={cn("px-5 py-4 border-b border-[#E2E8F0]/80 flex items-center justify-between gap-3", className)} {...props} />
 );
 
 export const CardContent: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
@@ -32,10 +32,10 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variants = {
     primary: "bg-[#3B82F6] hover:bg-[#2563EB] text-white border border-transparent",
-    secondary: "bg-[#1E2F4D] hover:bg-[#273C61] text-[#F8FAFC] border border-[#2D446E]",
-    outline: "bg-transparent hover:bg-[#1E2F4D] text-[#F8FAFC] border border-[#233554]",
+    secondary: "bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] border border-[#CBD5E1]",
+    outline: "bg-transparent hover:bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]",
     danger: "bg-[#EF4444] hover:bg-[#DC2626] text-white border border-transparent",
-    ghost: "bg-transparent hover:bg-[#1E2F4D] text-[#94A3B8] hover:text-[#F8FAFC] border border-transparent",
+    ghost: "bg-transparent hover:bg-[#F1F5F9] text-[#64748B] hover:text-[#0F172A] border border-transparent",
   };
   const sizes = {
     sm: "px-3 py-1.5 text-xs",
@@ -59,7 +59,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        "w-full rounded-lg border border-[#233554] bg-[#0B1120] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]",
+        "w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]",
         className
       )}
       {...props}
@@ -73,7 +73,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttrib
     <select
       ref={ref}
       className={cn(
-        "w-full rounded-lg border border-[#233554] bg-[#0B1120] px-3 py-2 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]",
+        "w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]",
         className
       )}
       {...props}
@@ -87,7 +87,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
     <textarea
       ref={ref}
       className={cn(
-        "w-full rounded-lg border border-[#233554] bg-[#0B1120] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]",
+        "w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]",
         className
       )}
       {...props}
@@ -97,7 +97,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
 Textarea.displayName = "Textarea";
 
 export const Skeleton: React.FC<{ className?: string }> = ({ className }) => (
-  <div className={cn("animate-pulse rounded-lg bg-[#233554]/60", className)} />
+  <div className={cn("animate-pulse rounded-lg bg-[#E2E8F0]/60", className)} />
 );
 
 export const EmptyState: React.FC<{ title: string; subtitle?: string; icon?: React.ReactNode }> = ({
@@ -107,8 +107,8 @@ export const EmptyState: React.FC<{ title: string; subtitle?: string; icon?: Rea
 }) => (
   <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
     {icon && <div className="mb-3 text-[#64748B]">{icon}</div>}
-    <p className="text-sm font-medium text-[#F8FAFC]">{title}</p>
-    {subtitle && <p className="text-xs text-[#94A3B8] mt-1 max-w-md">{subtitle}</p>}
+    <p className="text-sm font-medium text-[#0F172A]">{title}</p>
+    {subtitle && <p className="text-xs text-[#64748B] mt-1 max-w-md">{subtitle}</p>}
   </div>
 );
 
@@ -133,10 +133,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 }) => {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div className="w-full max-w-md rounded-xl border border-[#233554] bg-[#17243A] p-6 shadow-2xl">
-        <h3 className="text-base font-semibold text-[#F8FAFC]">{title}</h3>
-        <p className="mt-2 text-sm text-[#94A3B8]">{description}</p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+      <div className="w-full max-w-md rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 shadow-2xl">
+        <h3 className="text-base font-semibold text-[#0F172A]">{title}</h3>
+        <p className="mt-2 text-sm text-[#64748B]">{description}</p>
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="outline" size="sm" onClick={onCancel}>
             Cancel

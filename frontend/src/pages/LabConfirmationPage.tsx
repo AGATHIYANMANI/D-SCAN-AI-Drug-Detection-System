@@ -115,8 +115,8 @@ export const LabConfirmationPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#F8FAFC]">Laboratory Confirmation Management</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-xl font-bold text-[#0F172A]">Laboratory Confirmation Management</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Track confirmatory testing independently of preliminary AI screening. Only authorized Laboratory Officers or Admins may finalize results.
           </p>
         </div>
@@ -135,7 +135,7 @@ export const LabConfirmationPage: React.FC = () => {
         <Card className="lg:col-span-2">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#111C32] text-[#94A3B8] border-b border-[#233554]">
+              <thead className="bg-[#F8FAFC] text-[#64748B] border-b border-[#E2E8F0]">
                 <tr>
                   <th className="px-4 py-2.5">Sample ID</th>
                   <th className="px-4 py-2.5">Lab Ref</th>
@@ -145,12 +145,12 @@ export const LabConfirmationPage: React.FC = () => {
                   <th className="px-4 py-2.5">Updated</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#233554]/60">
+              <tbody className="divide-y divide-[#E2E8F0]/60">
                 {records.map((l) => (
                   <tr
                     key={l.id}
                     onClick={() => selectRecord(l)}
-                    className={`hover:bg-[#1E2F4D]/50 cursor-pointer ${
+                    className={`hover:bg-[#F1F5F9]/50 cursor-pointer ${
                       selected?.id === l.id ? "bg-[#3B82F6]/10" : ""
                     }`}
                   >
@@ -160,8 +160,8 @@ export const LabConfirmationPage: React.FC = () => {
                         <DemoBadge isDemo={l.is_demo} />
                       </div>
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[#CBD5E1]">{l.laboratory_reference_id || "—"}</td>
-                    <td className="px-4 py-2.5 text-[#94A3B8]">{l.confirmation_method || "Pending"}</td>
+                    <td className="px-4 py-2.5 font-mono text-[#334155]">{l.laboratory_reference_id || "—"}</td>
+                    <td className="px-4 py-2.5 text-[#64748B]">{l.confirmation_method || "Pending"}</td>
                     <td className="px-4 py-2.5"><StatusPill status={l.confirmation_status} /></td>
                     <td className="px-4 py-2.5">
                       {l.report_filename ? (
@@ -170,7 +170,7 @@ export const LabConfirmationPage: React.FC = () => {
                             e.stopPropagation();
                             handleDownloadReport(l);
                           }}
-                          className="inline-flex items-center gap-1 text-[#60A5FA] hover:underline"
+                          className="inline-flex items-center gap-1 text-[#2563EB] hover:underline"
                         >
                           <Download className="w-3 h-3" /> {l.report_filename}
                         </button>
@@ -178,7 +178,7 @@ export const LabConfirmationPage: React.FC = () => {
                         <span className="text-[#64748B]">None</span>
                       )}
                     </td>
-                    <td className="px-4 py-2.5 text-[#94A3B8]">{formatDateTime(l.updated_at, user?.timezone)}</td>
+                    <td className="px-4 py-2.5 text-[#64748B]">{formatDateTime(l.updated_at, user?.timezone)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -189,11 +189,11 @@ export const LabConfirmationPage: React.FC = () => {
         <Card>
           <CardHeader>
             <h2 className="text-sm font-semibold">Laboratory Workflow Panel</h2>
-            <FlaskConical className="w-4 h-4 text-[#60A5FA]" />
+            <FlaskConical className="w-4 h-4 text-[#2563EB]" />
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
             {!selected ? (
-              <p className="text-[#94A3B8]">Select a sample row to update dispatch status, confirmation method, or upload a lab report.</p>
+              <p className="text-[#64748B]">Select a sample row to update dispatch status, confirmation method, or upload a lab report.</p>
             ) : (
               <>
                 <div className="flex items-center justify-between">
@@ -202,7 +202,7 @@ export const LabConfirmationPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-[#94A3B8] block mb-1">Laboratory Reference ID</label>
+                  <label className="text-[#64748B] block mb-1">Laboratory Reference ID</label>
                   <Input
                     value={form.laboratory_reference_id}
                     onChange={(e) => setForm({ ...form, laboratory_reference_id: e.target.value })}
@@ -210,14 +210,14 @@ export const LabConfirmationPage: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="text-[#94A3B8] block mb-1">Laboratory Name</label>
+                  <label className="text-[#64748B] block mb-1">Laboratory Name</label>
                   <Input
                     value={form.laboratory_name}
                     onChange={(e) => setForm({ ...form, laboratory_name: e.target.value })}
                   />
                 </div>
                 <div>
-                  <label className="text-[#94A3B8] block mb-1">Confirmation Method</label>
+                  <label className="text-[#64748B] block mb-1">Confirmation Method</label>
                   <Select
                     value={form.confirmation_method}
                     onChange={(e) => setForm({ ...form, confirmation_method: e.target.value })}
@@ -229,7 +229,7 @@ export const LabConfirmationPage: React.FC = () => {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-[#94A3B8] block mb-1">Confirmation Status</label>
+                  <label className="text-[#64748B] block mb-1">Confirmation Status</label>
                   <Select
                     value={form.confirmation_status}
                     onChange={(e) => setForm({ ...form, confirmation_status: e.target.value })}
@@ -242,7 +242,7 @@ export const LabConfirmationPage: React.FC = () => {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-[#94A3B8] block mb-1">Laboratory Confirmatory Result</label>
+                  <label className="text-[#64748B] block mb-1">Laboratory Confirmatory Result</label>
                   <Textarea
                     rows={3}
                     value={form.laboratory_result}
@@ -252,8 +252,8 @@ export const LabConfirmationPage: React.FC = () => {
                 </div>
 
                 <div className="pt-1">
-                  <label className="text-[#94A3B8] block mb-1">Attach Report (PDF / PNG / JPG)</label>
-                  <label className="inline-flex items-center gap-2 cursor-pointer rounded-lg border border-dashed border-[#3B82F6]/50 bg-[#0B1120] px-3 py-2 text-[#60A5FA] hover:bg-[#111C32] w-full justify-center">
+                  <label className="text-[#64748B] block mb-1">Attach Report (PDF / PNG / JPG)</label>
+                  <label className="inline-flex items-center gap-2 cursor-pointer rounded-lg border border-dashed border-[#3B82F6]/50 bg-[#FFFFFF] px-3 py-2 text-[#2563EB] hover:bg-[#FFFFFF] w-full justify-center">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Upload Lab Report Attachment</span>
                     <input type="file" accept=".pdf,.png,.jpg,.jpeg" className="hidden" onChange={handleUploadReport} />

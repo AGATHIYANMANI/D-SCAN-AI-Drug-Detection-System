@@ -144,8 +144,8 @@ export const SensorMonitoringPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#F8FAFC]">Sensor Monitoring (DPV &amp; Optical)</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-xl font-bold text-[#0F172A]">Sensor Monitoring (DPV &amp; Optical)</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Inspect raw electrochemical voltammograms and optical absorbance profiles for the selected sample.
           </p>
         </div>
@@ -194,31 +194,31 @@ export const SensorMonitoringPage: React.FC = () => {
           <CardContent>
             <form onSubmit={handleManualUpload} className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <label className="text-[#94A3B8] block mb-1">Peak Current (µA)</label>
+                <label className="text-[#64748B] block mb-1">Peak Current (µA)</label>
                 <Input type="number" step="any" value={uploadForm.peak_current} onChange={(e) => setUploadForm({ ...uploadForm, peak_current: e.target.value })} />
               </div>
               <div>
-                <label className="text-[#94A3B8] block mb-1">Peak Position (V)</label>
+                <label className="text-[#64748B] block mb-1">Peak Position (V)</label>
                 <Input type="number" step="any" value={uploadForm.peak_position} onChange={(e) => setUploadForm({ ...uploadForm, peak_position: e.target.value })} />
               </div>
               <div>
-                <label className="text-[#94A3B8] block mb-1">Signal Area</label>
+                <label className="text-[#64748B] block mb-1">Signal Area</label>
                 <Input type="number" step="any" value={uploadForm.signal_area} onChange={(e) => setUploadForm({ ...uploadForm, signal_area: e.target.value })} />
               </div>
               <div>
-                <label className="text-[#94A3B8] block mb-1">Signal Noise</label>
+                <label className="text-[#64748B] block mb-1">Signal Noise</label>
                 <Input type="number" step="any" value={uploadForm.signal_noise} onChange={(e) => setUploadForm({ ...uploadForm, signal_noise: e.target.value })} />
               </div>
               <div>
-                <label className="text-[#94A3B8] block mb-1">Optical Reading (AU)</label>
+                <label className="text-[#64748B] block mb-1">Optical Reading (AU)</label>
                 <Input type="number" step="any" value={uploadForm.optical_reading} onChange={(e) => setUploadForm({ ...uploadForm, optical_reading: e.target.value })} />
               </div>
               <div>
-                <label className="text-[#94A3B8] block mb-1">Quality Score (0-1)</label>
+                <label className="text-[#64748B] block mb-1">Quality Score (0-1)</label>
                 <Input type="number" step="0.01" min="0" max="1" value={uploadForm.data_quality_score} onChange={(e) => setUploadForm({ ...uploadForm, data_quality_score: e.target.value })} />
               </div>
               <div>
-                <label className="text-[#94A3B8] block mb-1">Peak Shape</label>
+                <label className="text-[#64748B] block mb-1">Peak Shape</label>
                 <Input value={uploadForm.peak_shape} onChange={(e) => setUploadForm({ ...uploadForm, peak_shape: e.target.value })} />
               </div>
               <div className="flex items-end gap-2">
@@ -242,21 +242,21 @@ export const SensorMonitoringPage: React.FC = () => {
       ) : (
         <>
           {/* Source & Quality Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#233554] bg-[#111C32] px-4 py-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-3 text-xs">
             <div className="flex items-center gap-2.5">
-              <span className="font-mono font-semibold text-[#F8FAFC]">{activeReading.sample_id}</span>
+              <span className="font-mono font-semibold text-[#0F172A]">{activeReading.sample_id}</span>
               <DemoBadge isDemo={activeReading.is_demo} />
               {!activeReading.is_demo && (
-                <span className="rounded border border-[#10B981]/40 bg-[#10B981]/10 px-2 py-0.5 text-[10px] font-semibold text-[#34D399]">
+                <span className="rounded border border-[#10B981]/40 bg-[#10B981]/10 px-2 py-0.5 text-[10px] font-semibold text-[#059669]">
                   LIVE DEVICE READING
                 </span>
               )}
-              <span className="text-[#94A3B8]">
-                Device: <strong className="text-[#F8FAFC] font-mono">{activeReading.device_code || "Manual"}</strong>
+              <span className="text-[#64748B]">
+                Device: <strong className="text-[#0F172A] font-mono">{activeReading.device_code || "Manual"}</strong>
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-[#94A3B8]">
+              <span className="text-[#64748B]">
                 Measured: {formatDateTime(activeReading.measurement_timestamp, user?.timezone)}
               </span>
               <StatusPill status={`Quality: ${activeReading.data_quality_status} (${Math.round(activeReading.data_quality_score * 100)}%)`} />
@@ -275,8 +275,8 @@ export const SensorMonitoringPage: React.FC = () => {
             ].map((m) => (
               <Card key={m.label}>
                 <CardContent className="p-3.5">
-                  <p className="text-[11px] text-[#94A3B8]">{m.label}</p>
-                  <p className="text-sm font-mono font-bold text-[#F8FAFC] mt-1">{m.val}</p>
+                  <p className="text-[11px] text-[#64748B]">{m.label}</p>
+                  <p className="text-sm font-mono font-bold text-[#0F172A] mt-1">{m.val}</p>
                 </CardContent>
               </Card>
             ))}
@@ -291,10 +291,10 @@ export const SensorMonitoringPage: React.FC = () => {
               <CardContent className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={dpvChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                    <XAxis dataKey="voltage" stroke="#94A3B8" fontSize={11} unit="V" />
-                    <YAxis stroke="#94A3B8" fontSize={11} unit="µA" />
-                    <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="voltage" stroke="#64748B" fontSize={11} unit="V" />
+                    <YAxis stroke="#64748B" fontSize={11} unit="µA" />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                     <Area type="monotone" dataKey="current" name="DPV Current (µA)" stroke="#3B82F6" fill="#3B82F6" fillOpacity={0.22} strokeWidth={2} />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -308,10 +308,10 @@ export const SensorMonitoringPage: React.FC = () => {
               <CardContent className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={opticalChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                    <XAxis dataKey="wavelength" stroke="#94A3B8" fontSize={11} />
-                    <YAxis stroke="#94A3B8" fontSize={11} />
-                    <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="wavelength" stroke="#64748B" fontSize={11} />
+                    <YAxis stroke="#64748B" fontSize={11} />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                     <Line type="monotone" dataKey="intensity" name="Optical Signal (AU)" stroke="#10B981" strokeWidth={2} dot={{ r: 2 }} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -325,10 +325,10 @@ export const SensorMonitoringPage: React.FC = () => {
               <CardContent className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={comparisonData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                    <XAxis dataKey="metric" stroke="#94A3B8" fontSize={11} />
-                    <YAxis stroke="#94A3B8" fontSize={11} />
-                    <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="metric" stroke="#64748B" fontSize={11} />
+                    <YAxis stroke="#64748B" fontSize={11} />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                     <Bar dataKey="sample" name="Sample Signal" fill="#3B82F6" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="reference_baseline" name="Blank Baseline" fill="#64748B" radius={[4, 4, 0, 0]} />
                   </BarChart>
@@ -349,10 +349,10 @@ export const SensorMonitoringPage: React.FC = () => {
                       { name: "Noise x10", value: Number((activeReading.signal_noise * 10).toFixed(2)) },
                     ]}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                    <XAxis dataKey="name" stroke="#94A3B8" fontSize={11} />
-                    <YAxis stroke="#94A3B8" fontSize={11} />
-                    <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <XAxis dataKey="name" stroke="#64748B" fontSize={11} />
+                    <YAxis stroke="#64748B" fontSize={11} />
+                    <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                     <Bar dataKey="value" fill="#F59E0B" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>

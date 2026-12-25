@@ -97,8 +97,8 @@ export const TestRecordsPage: React.FC = () => {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#F8FAFC]">Test Record Management</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-xl font-bold text-[#0F172A]">Test Record Management</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Search, filter, audit, and export screening records. Click any row to inspect full forensic workflow.
           </p>
         </div>
@@ -184,7 +184,7 @@ export const TestRecordsPage: React.FC = () => {
       <Card>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#111C32] text-[#94A3B8] border-b border-[#233554] uppercase tracking-wider">
+            <thead className="bg-[#F8FAFC] text-[#64748B] border-b border-[#E2E8F0] uppercase tracking-wider">
               <tr>
                 <th className="px-4 py-3">Sample ID</th>
                 <th className="px-4 py-3">Case ID</th>
@@ -211,7 +211,7 @@ export const TestRecordsPage: React.FC = () => {
                 <th className="px-4 py-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#233554]/60">
+            <tbody className="divide-y divide-[#E2E8F0]/60">
               {loading ? (
                 Array.from({ length: 6 }).map((_, i) => (
                   <tr key={i}>
@@ -231,22 +231,22 @@ export const TestRecordsPage: React.FC = () => {
                   <tr
                     key={r.id}
                     onClick={() => navigate(`/tests/${r.id}`)}
-                    className="hover:bg-[#1E2F4D]/50 cursor-pointer transition-colors"
+                    className="hover:bg-[#F1F5F9]/50 cursor-pointer transition-colors"
                   >
-                    <td className="px-4 py-3 font-mono font-semibold text-[#F8FAFC]">
+                    <td className="px-4 py-3 font-mono font-semibold text-[#0F172A]">
                       <div className="flex items-center gap-1.5">
                         <span>{r.sample_id}</span>
                         <DemoBadge isDemo={r.is_demo} />
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-[#94A3B8] font-mono">{r.case_number || "—"}</td>
-                    <td className="px-4 py-3 text-[#CBD5E1]">{formatDateTime(r.test_date, user?.timezone)}</td>
-                    <td className="px-4 py-3 text-[#CBD5E1]">{r.officer_id || r.officer_name}</td>
-                    <td className="px-4 py-3 font-mono text-[#94A3B8]">{r.device_id}</td>
+                    <td className="px-4 py-3 text-[#64748B] font-mono">{r.case_number || "—"}</td>
+                    <td className="px-4 py-3 text-[#334155]">{formatDateTime(r.test_date, user?.timezone)}</td>
+                    <td className="px-4 py-3 text-[#334155]">{r.officer_id || r.officer_name}</td>
+                    <td className="px-4 py-3 font-mono text-[#64748B]">{r.device_id}</td>
                     <td className="px-4 py-3">
                       <ScreeningBadge result={r.screening_result} />
                     </td>
-                    <td className="px-4 py-3 font-mono text-[#CBD5E1]">
+                    <td className="px-4 py-3 font-mono text-[#334155]">
                       {r.confidence_score != null ? `${r.confidence_score}%` : "—"}
                     </td>
                     <td className="px-4 py-3">
@@ -278,7 +278,7 @@ export const TestRecordsPage: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="px-4 py-3 border-t border-[#233554] flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="px-4 py-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#64748B]">
           <span>
             Showing {records.length} of {total} record(s)
           </span>

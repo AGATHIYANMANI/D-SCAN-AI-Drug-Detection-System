@@ -36,16 +36,16 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-[#233554] bg-[#17243A] p-3.5 shadow-xl text-sm text-[#F8FAFC]"
+            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] p-3.5 shadow-xl text-sm text-[#0F172A]"
           >
             {t.type === "success" && <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0 mt-0.5" />}
             {t.type === "error" && <AlertCircle className="w-5 h-5 text-[#EF4444] shrink-0 mt-0.5" />}
             {t.type === "info" && <Info className="w-5 h-5 text-[#3B82F6] shrink-0 mt-0.5" />}
             <div className="flex-1 min-w-0">
               <p className="font-medium">{t.title}</p>
-              {t.description && <p className="text-xs text-[#94A3B8] mt-0.5">{t.description}</p>}
+              {t.description && <p className="text-xs text-[#64748B] mt-0.5">{t.description}</p>}
             </div>
-            <button onClick={() => dismiss(t.id)} className="text-[#94A3B8] hover:text-white">
+            <button onClick={() => dismiss(t.id)} className="text-[#64748B] hover:text-[#0F172A]">
               <X className="w-4 h-4" />
             </button>
           </div>

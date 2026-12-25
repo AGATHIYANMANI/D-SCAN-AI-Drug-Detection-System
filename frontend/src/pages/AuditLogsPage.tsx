@@ -48,8 +48,8 @@ export const AuditLogsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#F8FAFC]">Immutable Security &amp; Forensic Audit Logs</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-xl font-bold text-[#0F172A]">Immutable Security &amp; Forensic Audit Logs</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Append-only log of authentication, sample intake, sensor uploads, AI predictions, evidence verification, and administrative changes ({total} total).
           </p>
         </div>
@@ -81,7 +81,7 @@ export const AuditLogsPage: React.FC = () => {
       <Card>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#111C32] text-[#94A3B8] border-b border-[#233554]">
+            <thead className="bg-[#F8FAFC] text-[#64748B] border-b border-[#E2E8F0]">
               <tr>
                 <th className="px-4 py-3">Timestamp</th>
                 <th className="px-4 py-3">User</th>
@@ -91,7 +91,7 @@ export const AuditLogsPage: React.FC = () => {
                 <th className="px-4 py-3">Details / Changes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#233554]/60">
+            <tbody className="divide-y divide-[#E2E8F0]/60">
               {logs.length === 0 ? (
                 <tr>
                   <td colSpan={6}>
@@ -100,17 +100,17 @@ export const AuditLogsPage: React.FC = () => {
                 </tr>
               ) : (
                 logs.map((a) => (
-                  <tr key={a.id} className="hover:bg-[#1E2F4D]/30">
-                    <td className="px-4 py-2.5 text-[#94A3B8] whitespace-nowrap">
+                  <tr key={a.id} className="hover:bg-[#F1F5F9]/30">
+                    <td className="px-4 py-2.5 text-[#64748B] whitespace-nowrap">
                       {formatDateTime(a.created_at, user?.timezone)}
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[#F8FAFC]">{a.username || "system"}</td>
-                    <td className="px-4 py-2.5 font-mono font-semibold text-[#60A5FA]">{a.action}</td>
+                    <td className="px-4 py-2.5 font-mono text-[#0F172A]">{a.username || "system"}</td>
+                    <td className="px-4 py-2.5 font-mono font-semibold text-[#2563EB]">{a.action}</td>
                     <td className="px-4 py-2.5">
-                      {a.record_type} {a.record_id ? <span className="font-mono text-[#94A3B8]">({a.record_id})</span> : ""}
+                      {a.record_type} {a.record_id ? <span className="font-mono text-[#64748B]">({a.record_id})</span> : ""}
                     </td>
                     <td className="px-4 py-2.5"><StatusPill status={a.action_status} /></td>
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-[#94A3B8] max-w-md truncate">
+                    <td className="px-4 py-2.5 font-mono text-[11px] text-[#64748B] max-w-md truncate">
                       {a.new_value ? JSON.stringify(a.new_value) : "—"}
                     </td>
                   </tr>

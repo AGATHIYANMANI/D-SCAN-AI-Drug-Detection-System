@@ -106,8 +106,8 @@ export const RegisterSamplePage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-xl font-bold text-[#F8FAFC]">Register Suspected Sample</h1>
-        <p className="text-xs text-[#94A3B8] mt-0.5">
+        <h1 className="text-xl font-bold text-[#0F172A]">Register Suspected Sample</h1>
+        <p className="text-xs text-[#64748B] mt-0.5">
           Register field samples before portable SPE electrochemical &amp; optical screening. Unique Sample IDs (e.g. DS-2026-0027) are assigned automatically.
         </p>
       </div>
@@ -118,10 +118,10 @@ export const RegisterSamplePage: React.FC = () => {
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-6 h-6 text-[#10B981] shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">
-                  Sample Registered: <span className="font-mono text-[#34D399]">{registered.sample_id}</span>
+                <h3 className="text-sm font-semibold text-[#0F172A]">
+                  Sample Registered: <span className="font-mono text-[#059669]">{registered.sample_id}</span>
                 </h3>
-                <p className="text-xs text-[#CBD5E1] mt-1">
+                <p className="text-xs text-[#334155] mt-1">
                   Reference #{registered.sample_reference_number} saved in database under Case {registered.case_number}.
                 </p>
               </div>
@@ -153,13 +153,13 @@ export const RegisterSamplePage: React.FC = () => {
             <FilePlus2 className="w-4 h-4 text-[#3B82F6]" />
             <h2 className="text-sm font-semibold">Chain-of-Custody Sample Intake Form</h2>
           </div>
-          <span className="text-xs font-mono text-[#60A5FA]">Auto-ID: DS-2026-XXXX</span>
+          <span className="text-xs font-mono text-[#2563EB]">Auto-ID: DS-2026-XXXX</span>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Case ID / Number *
                 </label>
                 <Input
@@ -180,14 +180,14 @@ export const RegisterSamplePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   New Case Title (if new Case ID)
                 </label>
                 <Input placeholder="Optional title for new case" {...register("case_title")} />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Sample Reference Number * (Duplicate Protected)
                 </label>
                 <Input placeholder="e.g. REF-CHD-26-5001" {...register("sample_reference_number")} />
@@ -197,7 +197,7 @@ export const RegisterSamplePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Registering Officer
                 </label>
                 <Select {...register("officer_id")}>
@@ -210,7 +210,7 @@ export const RegisterSamplePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Collection Date &amp; Time *
                 </label>
                 <Input type="datetime-local" {...register("collection_datetime")} />
@@ -220,7 +220,7 @@ export const RegisterSamplePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Collection Location *
                 </label>
                 <Input placeholder="e.g. Sector 17 Checkpost, Chandigarh" {...register("collection_location")} />
@@ -230,17 +230,17 @@ export const RegisterSamplePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">GPS Latitude</label>
+                <label className="block text-xs font-medium text-[#64748B] mb-1">GPS Latitude</label>
                 <Input type="number" step="any" placeholder="30.7333" {...register("gps_latitude")} />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-xs font-medium text-[#94A3B8]">GPS Longitude</label>
+                  <label className="block text-xs font-medium text-[#64748B]">GPS Longitude</label>
                   <button
                     type="button"
                     onClick={fillGpsLocation}
-                    className="inline-flex items-center gap-1 text-[11px] text-[#60A5FA] hover:underline"
+                    className="inline-flex items-center gap-1 text-[11px] text-[#2563EB] hover:underline"
                   >
                     <MapPin className="w-3 h-3" /> Use Current GPS
                   </button>
@@ -249,7 +249,7 @@ export const RegisterSamplePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   Assigned Portable Device
                 </label>
                 <Select {...register("device_id")}>
@@ -263,7 +263,7 @@ export const RegisterSamplePage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+                <label className="block text-xs font-medium text-[#64748B] mb-1">
                   SPE Sensor Strip ID (if available)
                 </label>
                 <Input placeholder="e.g. SPE-APT-26-881" {...register("sensor_strip_id")} />
@@ -271,7 +271,7 @@ export const RegisterSamplePage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1">
+              <label className="block text-xs font-medium text-[#64748B] mb-1">
                 Physical Sample Description * (Do not include PII)
               </label>
               <Textarea
@@ -285,7 +285,7 @@ export const RegisterSamplePage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1">Field Notes</label>
+              <label className="block text-xs font-medium text-[#64748B] mb-1">Field Notes</label>
               <Textarea rows={2} placeholder="Chain-of-custody remarks or environmental conditions" {...register("notes")} />
             </div>
 

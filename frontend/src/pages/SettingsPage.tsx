@@ -42,8 +42,8 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-xl font-bold text-[#F8FAFC]">System &amp; Profile Settings</h1>
-        <p className="text-xs text-[#94A3B8] mt-0.5">
+        <h1 className="text-xl font-bold text-[#0F172A]">System &amp; Profile Settings</h1>
+        <p className="text-xs text-[#64748B] mt-0.5">
           Configure display timezone (backend stores canonical UTC timestamps), rotate password, and manage pilot demonstration mode.
         </p>
       </div>
@@ -58,7 +58,7 @@ export const SettingsPage: React.FC = () => {
         <CardContent>
           <form onSubmit={savePreferences} className="space-y-4 text-xs">
             <div>
-              <label className="text-[#94A3B8] block mb-1">Display Timezone (UTC stored in DB)</label>
+              <label className="text-[#64748B] block mb-1">Display Timezone (UTC stored in DB)</label>
               <Select value={timezone} onChange={(e) => setTimezone(e.target.value)}>
                 <option value="Asia/Kolkata">Asia/Kolkata (IST, UTC+05:30)</option>
                 <option value="UTC">UTC (Coordinated Universal Time)</option>
@@ -67,7 +67,7 @@ export const SettingsPage: React.FC = () => {
               </Select>
             </div>
             <div>
-              <label className="text-[#94A3B8] block mb-1">Change Password (Optional, min 8 characters)</label>
+              <label className="text-[#64748B] block mb-1">Change Password (Optional, min 8 characters)</label>
               <Input
                 type="password"
                 placeholder="Leave blank to keep current password"
@@ -91,8 +91,8 @@ export const SettingsPage: React.FC = () => {
             </div>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <p className="text-[#94A3B8]">
-              Reset all records tagged <code className="text-[#FBBF24]">DEMO DATA</code> back to the original 26 simulated screening records. Live operational records (<code className="text-[#34D399]">is_demo=false</code>) are never deleted.
+            <p className="text-[#64748B]">
+              Reset all records tagged <code className="text-[#B45309]">DEMO DATA</code> back to the original 26 simulated screening records. Live operational records (<code className="text-[#059669]">is_demo=false</code>) are never deleted.
             </p>
             <Button size="sm" variant="danger" onClick={() => setConfirmReset(true)}>
               Reset Demonstration Data
@@ -108,9 +108,9 @@ export const SettingsPage: React.FC = () => {
             <h2 className="text-sm font-semibold">Production Security &amp; Backup Architecture</h2>
           </div>
         </CardHeader>
-        <CardContent className="text-xs text-[#94A3B8] space-y-1.5 leading-relaxed">
+        <CardContent className="text-xs text-[#64748B] space-y-1.5 leading-relaxed">
           <p>• Transport security: Reverse proxy TLS 1.3 (HTTPS) termination with HSTS.</p>
-          <p>• Database durability: PostgreSQL automated daily <code className="text-[#CBD5E1]">pg_dump</code> snapshots + WAL archiving.</p>
+          <p>• Database durability: PostgreSQL automated daily <code className="text-[#334155]">pg_dump</code> snapshots + WAL archiving.</p>
           <p>• Evidence retention: SHA-256 canonical digests paired with RBAC and append-only audit logs.</p>
         </CardContent>
       </Card>

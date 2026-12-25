@@ -80,11 +80,11 @@ export const DashboardLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-[#F8FAFC] flex">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0F172A] flex">
       {/* Mobile backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-30 bg-slate-900/30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -92,24 +92,24 @@ export const DashboardLayout: React.FC = () => {
       {/* Persistent Sidebar */}
       <aside
         className={cn(
-          "no-print fixed inset-y-0 left-0 z-40 w-64 bg-[#111C32] border-r border-[#233554] flex flex-col transition-transform duration-200 lg:static lg:translate-x-0",
+          "no-print fixed inset-y-0 left-0 z-40 w-64 bg-[#FFFFFF] border-r border-[#E2E8F0] flex flex-col transition-transform duration-200 lg:static lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-[#233554]">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#E2E8F0]">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-lg bg-[#3B82F6]/20 border border-[#3B82F6]/40 flex items-center justify-center">
               <ShieldCheck className="w-5 h-5 text-[#3B82F6]" />
             </div>
             <div>
-              <div className="text-sm font-bold tracking-wide text-[#F8FAFC]">D-SCAN</div>
-              <div className="text-[10px] uppercase tracking-wider text-[#94A3B8]">
+              <div className="text-sm font-bold tracking-wide text-[#0F172A]">D-SCAN</div>
+              <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
                 Forensic Intelligence
               </div>
             </div>
           </div>
           <button
-            className="lg:hidden text-[#94A3B8] hover:text-white"
+            className="lg:hidden text-[#64748B] hover:text-[#0F172A]"
             onClick={() => setSidebarOpen(false)}
           >
             <X className="w-5 h-5" />
@@ -129,8 +129,8 @@ export const DashboardLayout: React.FC = () => {
                   cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-[#3B82F6]/15 text-[#60A5FA] border border-[#3B82F6]/30"
-                      : "text-[#94A3B8] hover:bg-[#17243A] hover:text-[#F8FAFC] border border-transparent"
+                      ? "bg-[#3B82F6]/15 text-[#2563EB] border border-[#3B82F6]/30"
+                      : "text-[#64748B] hover:bg-[#FFFFFF] hover:text-[#0F172A] border border-transparent"
                   )
                 }
               >
@@ -141,13 +141,13 @@ export const DashboardLayout: React.FC = () => {
           })}
         </nav>
 
-        <div className="p-3 border-t border-[#233554]">
-          <div className="rounded-lg bg-[#17243A] border border-[#233554] p-3">
-            <div className="text-[11px] uppercase tracking-wider text-[#FBBF24] font-semibold">
+        <div className="p-3 border-t border-[#E2E8F0]">
+          <div className="rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] p-3">
+            <div className="text-[11px] uppercase tracking-wider text-[#B45309] font-semibold">
               Pilot Mode Active
             </div>
-            <p className="text-[11px] text-[#94A3B8] mt-1 leading-relaxed">
-              Demo records are tagged <span className="text-[#F8FAFC] font-medium">DEMO DATA</span>.
+            <p className="text-[11px] text-[#64748B] mt-1 leading-relaxed">
+              Demo records are tagged <span className="text-[#0F172A] font-medium">DEMO DATA</span>.
             </p>
           </div>
         </div>
@@ -156,10 +156,10 @@ export const DashboardLayout: React.FC = () => {
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="no-print h-16 bg-[#111C32]/90 backdrop-blur border-b border-[#233554] px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <header className="no-print h-16 bg-[#FFFFFF]/90 backdrop-blur border-b border-[#E2E8F0] px-4 lg:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
           <div className="flex items-center gap-3 flex-1 max-w-xl">
             <button
-              className="lg:hidden p-2 rounded-lg text-[#94A3B8] hover:bg-[#17243A] hover:text-white"
+              className="lg:hidden p-2 rounded-lg text-[#64748B] hover:bg-[#FFFFFF] hover:text-[#0F172A]"
               onClick={() => setSidebarOpen(true)}
             >
               <Menu className="w-5 h-5" />
@@ -172,7 +172,7 @@ export const DashboardLayout: React.FC = () => {
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 placeholder="Search Sample ID (e.g. DS-2026-0001) or Reference #..."
-                className="w-full rounded-lg border border-[#233554] bg-[#0B1120] pl-9 pr-3 py-1.5 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] pl-9 pr-3 py-1.5 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:border-[#3B82F6] focus:outline-none"
               />
             </form>
           </div>
@@ -182,7 +182,7 @@ export const DashboardLayout: React.FC = () => {
             <div className="relative">
               <button
                 onClick={() => setNotifOpen((o) => !o)}
-                className="relative p-2 rounded-lg border border-[#233554] bg-[#17243A] text-[#94A3B8] hover:text-white"
+                className="relative p-2 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] text-[#64748B] hover:text-[#0F172A]"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4" />
@@ -194,28 +194,28 @@ export const DashboardLayout: React.FC = () => {
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[#233554] bg-[#17243A] shadow-2xl z-50 overflow-hidden">
-                  <div className="px-4 py-2.5 border-b border-[#233554] text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+                <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-2xl z-50 overflow-hidden">
+                  <div className="px-4 py-2.5 border-b border-[#E2E8F0] text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                     System Notifications
                   </div>
-                  <div className="max-h-72 overflow-y-auto divide-y divide-[#233554]/60">
+                  <div className="max-h-72 overflow-y-auto divide-y divide-[#E2E8F0]/60">
                     {notifications.length === 0 ? (
-                      <div className="p-4 text-xs text-[#94A3B8] text-center">No notifications.</div>
+                      <div className="p-4 text-xs text-[#64748B] text-center">No notifications.</div>
                     ) : (
                       notifications.map((n) => (
                         <button
                           key={n.id}
                           onClick={() => markRead(n.id, n.link)}
                           className={cn(
-                            "w-full text-left p-3 hover:bg-[#1E2F4D] transition-colors",
+                            "w-full text-left p-3 hover:bg-[#F1F5F9] transition-colors",
                             !n.is_read && "bg-[#3B82F6]/5"
                           )}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-medium text-[#F8FAFC]">{n.title}</span>
+                            <span className="text-xs font-medium text-[#0F172A]">{n.title}</span>
                             {!n.is_read && <span className="h-2 w-2 rounded-full bg-[#3B82F6]" />}
                           </div>
-                          <p className="text-xs text-[#94A3B8] mt-1">{n.message}</p>
+                          <p className="text-xs text-[#64748B] mt-1">{n.message}</p>
                           <p className="text-[10px] text-[#64748B] mt-1">
                             {formatDateTime(n.created_at, user?.timezone)}
                           </p>
@@ -228,12 +228,12 @@ export const DashboardLayout: React.FC = () => {
             </div>
 
             {/* User Profile + Role Indicator */}
-            <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[#233554] bg-[#17243A] px-3 py-1.5">
+            <div className="hidden sm:flex items-center gap-2.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-1.5">
               <div className="text-right">
-                <div className="text-xs font-semibold text-[#F8FAFC] leading-tight">
+                <div className="text-xs font-semibold text-[#0F172A] leading-tight">
                   {user?.full_name}
                 </div>
-                <div className="text-[10px] text-[#60A5FA] font-medium">
+                <div className="text-[10px] text-[#2563EB] font-medium">
                   {user?.role_name} · {user?.badge_id}
                 </div>
               </div>
@@ -241,7 +241,7 @@ export const DashboardLayout: React.FC = () => {
 
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#233554] bg-[#17243A] px-3 py-2 text-xs font-medium text-[#94A3B8] hover:text-white hover:border-[#EF4444]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#64748B] hover:text-[#0F172A] hover:border-[#EF4444]/50"
               title="Logout"
             >
               <LogOut className="w-4 h-4" />

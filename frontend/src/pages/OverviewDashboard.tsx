@@ -36,11 +36,11 @@ const RESULT_COLORS: Record<string, string> = {
   Positive: "#EF4444",
   Negative: "#10B981",
   Uncertain: "#F59E0B",
-  Unknown: "#94A3B8",
+  Unknown: "#64748B",
   Pending: "#3B82F6",
 };
 
-const LAB_COLORS = ["#3B82F6", "#F59E0B", "#10B981", "#60A5FA", "#8B5CF6", "#EF4444", "#94A3B8"];
+const LAB_COLORS = ["#3B82F6", "#F59E0B", "#10B981", "#2563EB", "#8B5CF6", "#EF4444", "#64748B"];
 
 export const OverviewDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -97,8 +97,8 @@ export const OverviewDashboard: React.FC = () => {
     { label: "Positive Results", value: kpis?.positive_results ?? 0, icon: AlertTriangle, accent: "text-[#EF4444]" },
     { label: "Negative Results", value: kpis?.negative_results ?? 0, icon: CheckCircle2, accent: "text-[#10B981]" },
     { label: "Uncertain Results", value: kpis?.uncertain_results ?? 0, icon: HelpCircle, accent: "text-[#F59E0B]" },
-    { label: "Unknown Results", value: kpis?.unknown_results ?? 0, icon: Activity, accent: "text-[#94A3B8]" },
-    { label: "Pending Lab Confirmations", value: kpis?.pending_lab_confirmations ?? 0, icon: FlaskConical, accent: "text-[#60A5FA]" },
+    { label: "Unknown Results", value: kpis?.unknown_results ?? 0, icon: Activity, accent: "text-[#64748B]" },
+    { label: "Pending Lab Confirmations", value: kpis?.pending_lab_confirmations ?? 0, icon: FlaskConical, accent: "text-[#2563EB]" },
     { label: "Registered Samples", value: kpis?.registered_samples ?? 0, icon: Layers, accent: "text-[#3B82F6]" },
     {
       label: "Connected Devices",
@@ -112,8 +112,8 @@ export const OverviewDashboard: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#F8FAFC]">Overview Dashboard</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-xl font-bold text-[#0F172A]">Overview Dashboard</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Real-time database statistics across field screening, AI inference, evidence hashing, and CFSL lab confirmations.
           </p>
         </div>
@@ -128,7 +128,7 @@ export const OverviewDashboard: React.FC = () => {
       <Card>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 py-3.5">
           <div>
-            <label className="block text-[11px] text-[#94A3B8] mb-1">From Date</label>
+            <label className="block text-[11px] text-[#64748B] mb-1">From Date</label>
             <Input
               type="date"
               value={filters.date_from}
@@ -136,7 +136,7 @@ export const OverviewDashboard: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#94A3B8] mb-1">To Date</label>
+            <label className="block text-[11px] text-[#64748B] mb-1">To Date</label>
             <Input
               type="date"
               value={filters.date_to}
@@ -144,7 +144,7 @@ export const OverviewDashboard: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-[11px] text-[#94A3B8] mb-1">Result Category</label>
+            <label className="block text-[11px] text-[#64748B] mb-1">Result Category</label>
             <Select
               value={filters.result}
               onChange={(e) => setFilters((f) => ({ ...f, result: e.target.value }))}
@@ -157,7 +157,7 @@ export const OverviewDashboard: React.FC = () => {
             </Select>
           </div>
           <div>
-            <label className="block text-[11px] text-[#94A3B8] mb-1">Officer</label>
+            <label className="block text-[11px] text-[#64748B] mb-1">Officer</label>
             <Select
               value={filters.officer_id}
               onChange={(e) => setFilters((f) => ({ ...f, officer_id: e.target.value }))}
@@ -171,7 +171,7 @@ export const OverviewDashboard: React.FC = () => {
             </Select>
           </div>
           <div>
-            <label className="block text-[11px] text-[#94A3B8] mb-1">Device</label>
+            <label className="block text-[11px] text-[#64748B] mb-1">Device</label>
             <Select
               value={filters.device_id}
               onChange={(e) => setFilters((f) => ({ ...f, device_id: e.target.value }))}
@@ -195,14 +195,14 @@ export const OverviewDashboard: React.FC = () => {
             <Card key={kpi.label}>
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-xs text-[#94A3B8] font-medium">{kpi.label}</p>
+                  <p className="text-xs text-[#64748B] font-medium">{kpi.label}</p>
                   {loading ? (
                     <Skeleton className="h-7 w-16 mt-2" />
                   ) : (
-                    <p className="text-2xl font-bold text-[#F8FAFC] mt-1">{kpi.value}</p>
+                    <p className="text-2xl font-bold text-[#0F172A] mt-1">{kpi.value}</p>
                   )}
                 </div>
-                <div className="h-10 w-10 rounded-lg bg-[#0B1120] border border-[#233554] flex items-center justify-center">
+                <div className="h-10 w-10 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-center">
                   <Icon className={`w-5 h-5 ${kpi.accent}`} />
                 </div>
               </CardContent>
@@ -235,7 +235,7 @@ export const OverviewDashboard: React.FC = () => {
                     <Cell key={entry.name} fill={RESULT_COLORS[entry.name] || "#3B82F6"} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                 <Legend />
               </PieChart>
             </ResponsiveContainer>
@@ -250,10 +250,10 @@ export const OverviewDashboard: React.FC = () => {
           <CardContent className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trends.monthly_activity}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                <XAxis dataKey="month" stroke="#94A3B8" fontSize={12} />
-                <YAxis stroke="#94A3B8" fontSize={12} allowDecimals={false} />
-                <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <XAxis dataKey="month" stroke="#64748B" fontSize={12} />
+                <YAxis stroke="#64748B" fontSize={12} allowDecimals={false} />
+                <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                 <Bar dataKey="total" name="Total Tests" fill="#3B82F6" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -268,10 +268,10 @@ export const OverviewDashboard: React.FC = () => {
           <CardContent className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={trends.daily_trends}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                <XAxis dataKey="date" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={12} allowDecimals={false} />
-                <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <XAxis dataKey="date" stroke="#64748B" fontSize={11} />
+                <YAxis stroke="#64748B" fontSize={12} allowDecimals={false} />
+                <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                 <Legend />
                 <Line type="monotone" dataKey="total" name="Total" stroke="#3B82F6" strokeWidth={2} dot={{ r: 3 }} />
                 <Line type="monotone" dataKey="Positive" stroke="#EF4444" strokeWidth={2} dot={false} />
@@ -289,15 +289,15 @@ export const OverviewDashboard: React.FC = () => {
           <CardContent className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trends.daily_trends}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                <XAxis dataKey="date" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={12} allowDecimals={false} />
-                <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <XAxis dataKey="date" stroke="#64748B" fontSize={11} />
+                <YAxis stroke="#64748B" fontSize={12} allowDecimals={false} />
+                <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                 <Legend />
                 <Bar dataKey="Positive" stackId="a" fill="#EF4444" />
                 <Bar dataKey="Negative" stackId="a" fill="#10B981" />
                 <Bar dataKey="Uncertain" stackId="a" fill="#F59E0B" />
-                <Bar dataKey="Unknown" stackId="a" fill="#94A3B8" />
+                <Bar dataKey="Unknown" stackId="a" fill="#64748B" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -325,7 +325,7 @@ export const OverviewDashboard: React.FC = () => {
                     <Cell key={i} fill={LAB_COLORS[i % LAB_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                 <Legend />
               </PieChart>
             </ResponsiveContainer>
@@ -340,10 +340,10 @@ export const OverviewDashboard: React.FC = () => {
           <CardContent className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dist.device_activity}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#233554" />
-                <XAxis dataKey="device_code" stroke="#94A3B8" fontSize={11} />
-                <YAxis stroke="#94A3B8" fontSize={12} allowDecimals={false} />
-                <Tooltip contentStyle={{ backgroundColor: "#111C32", borderColor: "#233554", color: "#F8FAFC" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <XAxis dataKey="device_code" stroke="#64748B" fontSize={11} />
+                <YAxis stroke="#64748B" fontSize={12} allowDecimals={false} />
+                <Tooltip contentStyle={{ backgroundColor: "#FFFFFF", borderColor: "#E2E8F0", color: "#0F172A" }} />
                 <Legend />
                 <Bar dataKey="tests_performed" name="Lifetime Tests" fill="#3B82F6" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="filtered_tests" name="Filtered Tests" fill="#10B981" radius={[4, 4, 0, 0]} />
@@ -359,23 +359,23 @@ export const OverviewDashboard: React.FC = () => {
         <Card>
           <CardHeader>
             <h2 className="text-sm font-semibold">Recent Test Records</h2>
-            <Link to="/tests" className="text-xs text-[#60A5FA] hover:underline">
+            <Link to="/tests" className="text-xs text-[#2563EB] hover:underline">
               View All
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-[#233554]/60 p-0">
+          <CardContent className="divide-y divide-[#E2E8F0]/60 p-0">
             {(overview?.recent_tests || []).map((t: any) => (
               <Link
                 key={t.id}
                 to={`/tests/${t.id}`}
-                className="flex items-center justify-between px-5 py-3 hover:bg-[#1E2F4D]/50 transition-colors"
+                className="flex items-center justify-between px-5 py-3 hover:bg-[#F1F5F9]/50 transition-colors"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-mono font-semibold text-[#F8FAFC]">{t.sample_id}</span>
+                    <span className="text-sm font-mono font-semibold text-[#0F172A]">{t.sample_id}</span>
                     <DemoBadge isDemo={t.is_demo} />
                   </div>
-                  <p className="text-xs text-[#94A3B8] mt-0.5">
+                  <p className="text-xs text-[#64748B] mt-0.5">
                     {t.case_number} · {t.device_code}
                   </p>
                 </div>
@@ -392,11 +392,11 @@ export const OverviewDashboard: React.FC = () => {
         <Card>
           <CardHeader>
             <h2 className="text-sm font-semibold">Latest AI Predictions (Preliminary)</h2>
-            <Link to="/ai-analysis" className="text-xs text-[#60A5FA] hover:underline">
+            <Link to="/ai-analysis" className="text-xs text-[#2563EB] hover:underline">
               AI Console
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-[#233554]/60 p-0">
+          <CardContent className="divide-y divide-[#E2E8F0]/60 p-0">
             {(overview?.latest_predictions || []).map((p: any) => (
               <div key={p.id} className="flex items-center justify-between px-5 py-3">
                 <div>
@@ -404,13 +404,13 @@ export const OverviewDashboard: React.FC = () => {
                     <span className="text-sm font-mono font-semibold">{p.sample_id}</span>
                     <DemoBadge isDemo={p.is_demo} />
                   </div>
-                  <p className="text-xs text-[#94A3B8] mt-0.5">
+                  <p className="text-xs text-[#64748B] mt-0.5">
                     Model {p.model_version} · {p.human_review_status}
                   </p>
                 </div>
                 <div className="text-right">
                   <ScreeningBadge result={p.screening_classification} />
-                  <p className="text-[11px] text-[#94A3B8] mt-1">
+                  <p className="text-[11px] text-[#64748B] mt-1">
                     Score: {p.confidence_score != null ? `${p.confidence_score}% (Uncalibrated)` : "N/A"}
                   </p>
                 </div>
@@ -423,11 +423,11 @@ export const OverviewDashboard: React.FC = () => {
         <Card>
           <CardHeader>
             <h2 className="text-sm font-semibold">Pending Laboratory Confirmations</h2>
-            <Link to="/lab-confirmation" className="text-xs text-[#60A5FA] hover:underline">
+            <Link to="/lab-confirmation" className="text-xs text-[#2563EB] hover:underline">
               Manage Queue
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-[#233554]/60 p-0">
+          <CardContent className="divide-y divide-[#E2E8F0]/60 p-0">
             {(overview?.pending_lab_list || []).map((l: any) => (
               <div key={l.id} className="flex items-center justify-between px-5 py-3">
                 <div>
@@ -435,7 +435,7 @@ export const OverviewDashboard: React.FC = () => {
                     <span className="text-sm font-mono font-semibold">{l.sample_id}</span>
                     <DemoBadge isDemo={l.is_demo} />
                   </div>
-                  <p className="text-xs text-[#94A3B8] mt-0.5">
+                  <p className="text-xs text-[#64748B] mt-0.5">
                     {l.laboratory_reference_id || "Awaiting Lab Ref"} · {l.laboratory_name}
                   </p>
                 </div>
@@ -449,18 +449,18 @@ export const OverviewDashboard: React.FC = () => {
         <Card>
           <CardHeader>
             <h2 className="text-sm font-semibold">Recent Digital Evidence Records</h2>
-            <Link to="/evidence" className="text-xs text-[#60A5FA] hover:underline">
+            <Link to="/evidence" className="text-xs text-[#2563EB] hover:underline">
               Evidence Vault
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-[#233554]/60 p-0">
+          <CardContent className="divide-y divide-[#E2E8F0]/60 p-0">
             {(overview?.recent_evidence || []).map((e: any) => (
               <div key={e.id} className="flex items-center justify-between px-5 py-3">
                 <div>
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#10B981]" />
                     <span className="text-sm font-mono font-semibold">{e.evidence_code}</span>
-                    <span className="text-xs text-[#94A3B8]">({e.sample_id})</span>
+                    <span className="text-xs text-[#64748B]">({e.sample_id})</span>
                   </div>
                   <p className="text-[11px] font-mono text-[#64748B] mt-0.5">
                     SHA-256: {truncateHash(e.sha256_hash, 12)}
@@ -476,18 +476,18 @@ export const OverviewDashboard: React.FC = () => {
         <Card>
           <CardHeader>
             <h2 className="text-sm font-semibold">Device Connection Status</h2>
-            <Link to="/devices" className="text-xs text-[#60A5FA] hover:underline">
+            <Link to="/devices" className="text-xs text-[#2563EB] hover:underline">
               Manage Fleet
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-[#233554]/60 p-0">
+          <CardContent className="divide-y divide-[#E2E8F0]/60 p-0">
             {(overview?.device_statuses || []).map((d: any) => (
               <div key={d.id} className="flex items-center justify-between px-5 py-3">
                 <div>
-                  <div className="text-sm font-semibold text-[#F8FAFC]">
-                    {d.device_code} <span className="text-xs font-normal text-[#94A3B8]">· {d.assigned_location}</span>
+                  <div className="text-sm font-semibold text-[#0F172A]">
+                    {d.device_code} <span className="text-xs font-normal text-[#64748B]">· {d.assigned_location}</span>
                   </div>
-                  <p className="text-xs text-[#94A3B8] mt-0.5">
+                  <p className="text-xs text-[#64748B] mt-0.5">
                     Tests: {d.total_tests_performed} · Battery: {d.battery_level ?? "—"}%
                   </p>
                 </div>
@@ -501,16 +501,16 @@ export const OverviewDashboard: React.FC = () => {
         <Card>
           <CardHeader>
             <h2 className="text-sm font-semibold">Recent System Activities</h2>
-            <Link to="/audit-logs" className="text-xs text-[#60A5FA] hover:underline">
+            <Link to="/audit-logs" className="text-xs text-[#2563EB] hover:underline">
               Audit Trail
             </Link>
           </CardHeader>
-          <CardContent className="divide-y divide-[#233554]/60 p-0">
+          <CardContent className="divide-y divide-[#E2E8F0]/60 p-0">
             {(overview?.recent_activities || []).map((a: any) => (
               <div key={a.id} className="flex items-center justify-between px-5 py-3">
                 <div>
-                  <div className="text-xs font-mono font-semibold text-[#60A5FA]">{a.action}</div>
-                  <p className="text-xs text-[#94A3B8] mt-0.5">
+                  <div className="text-xs font-mono font-semibold text-[#2563EB]">{a.action}</div>
+                  <p className="text-xs text-[#64748B] mt-0.5">
                     {a.username} · {a.record_type} {a.record_id ? `(${a.record_id})` : ""}
                   </p>
                 </div>

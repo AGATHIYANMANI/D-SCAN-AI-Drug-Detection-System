@@ -75,8 +75,8 @@ export const UserManagementPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-[#F8FAFC]">User &amp; Role-Based Access Control (RBAC)</h1>
-          <p className="text-xs text-[#94A3B8] mt-0.5">
+          <h1 className="text-xl font-bold text-[#0F172A]">User &amp; Role-Based Access Control (RBAC)</h1>
+          <p className="text-xs text-[#64748B] mt-0.5">
             Manage authorized personnel accounts, bcrypt-hashed credentials, and least-privilege role permissions.
           </p>
         </div>
@@ -93,10 +93,10 @@ export const UserManagementPage: React.FC = () => {
         {roles.map((r) => (
           <Card key={r.id}>
             <CardContent className="p-3.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#60A5FA]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
                 <Shield className="w-3.5 h-3.5" /> {r.name}
               </div>
-              <p className="text-[11px] text-[#94A3B8] mt-1.5 leading-relaxed">{r.description}</p>
+              <p className="text-[11px] text-[#64748B] mt-1.5 leading-relaxed">{r.description}</p>
             </CardContent>
           </Card>
         ))}
@@ -138,7 +138,7 @@ export const UserManagementPage: React.FC = () => {
       <Card>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#111C32] text-[#94A3B8] border-b border-[#233554]">
+            <thead className="bg-[#F8FAFC] text-[#64748B] border-b border-[#E2E8F0]">
               <tr>
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">Username</th>
@@ -149,13 +149,13 @@ export const UserManagementPage: React.FC = () => {
                 {isAdmin && <th className="px-4 py-3 text-right">Action</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#233554]/60">
+            <tbody className="divide-y divide-[#E2E8F0]/60">
               {users.map((u) => (
-                <tr key={u.id} className="hover:bg-[#1E2F4D]/40">
+                <tr key={u.id} className="hover:bg-[#F1F5F9]/40">
                   <td className="px-4 py-3 font-medium">{u.full_name}</td>
-                  <td className="px-4 py-3 font-mono text-[#94A3B8]">{u.username}</td>
+                  <td className="px-4 py-3 font-mono text-[#64748B]">{u.username}</td>
                   <td className="px-4 py-3 font-mono">{u.badge_id}</td>
-                  <td className="px-4 py-3 text-[#CBD5E1]">{u.department}</td>
+                  <td className="px-4 py-3 text-[#334155]">{u.department}</td>
                   <td className="px-4 py-3"><StatusPill status={u.role_name} /></td>
                   <td className="px-4 py-3">
                     <StatusPill status={u.is_active ? "Online" : "Offline"} />

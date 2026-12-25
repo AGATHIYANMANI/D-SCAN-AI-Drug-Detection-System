@@ -69,13 +69,13 @@ export const EvidenceManagementPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-[#F8FAFC]">Digital Evidence Management &amp; SHA-256 Integrity</h1>
-        <p className="text-xs text-[#94A3B8] mt-0.5">
+        <h1 className="text-xl font-bold text-[#0F172A]">Digital Evidence Management &amp; SHA-256 Integrity</h1>
+        <p className="text-xs text-[#64748B] mt-0.5">
           Immutable evidence snapshots with SHA-256 digest verification and append-only chain-of-custody events.
         </p>
       </div>
 
-      <div className="rounded-lg border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-4 py-2.5 text-xs text-[#BFDBFE]">
+      <div className="rounded-lg border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-4 py-2.5 text-xs text-[#1E40AF]">
         <strong>Integrity Architecture Note:</strong> SHA-256 hashing detects post-capture payload modifications. Hashing alone does not guarantee origin authenticity or prevent storage deletion — D-SCAN pairs canonical digests with RBAC access controls, append-only audit logs, and automated database backups.
       </div>
 
@@ -96,7 +96,7 @@ export const EvidenceManagementPage: React.FC = () => {
           </CardHeader>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#111C32] text-[#94A3B8] border-b border-[#233554]">
+              <thead className="bg-[#F8FAFC] text-[#64748B] border-b border-[#E2E8F0]">
                 <tr>
                   <th className="px-4 py-2.5">Evidence ID</th>
                   <th className="px-4 py-2.5">Sample ID</th>
@@ -105,12 +105,12 @@ export const EvidenceManagementPage: React.FC = () => {
                   <th className="px-4 py-2.5 text-right">Verify</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#233554]/60">
+              <tbody className="divide-y divide-[#E2E8F0]/60">
                 {records.map((e) => (
                   <tr
                     key={e.id}
                     onClick={() => inspectRecord(e.id)}
-                    className="hover:bg-[#1E2F4D]/50 cursor-pointer"
+                    className="hover:bg-[#F1F5F9]/50 cursor-pointer"
                   >
                     <td className="px-4 py-2.5 font-mono font-semibold">
                       <div className="flex items-center gap-1.5">
@@ -118,8 +118,8 @@ export const EvidenceManagementPage: React.FC = () => {
                         <DemoBadge isDemo={e.is_demo} />
                       </div>
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[#CBD5E1]">{e.sample_id}</td>
-                    <td className="px-4 py-2.5 font-mono text-[#94A3B8]">{truncateHash(e.sha256_hash, 10)}</td>
+                    <td className="px-4 py-2.5 font-mono text-[#334155]">{e.sample_id}</td>
+                    <td className="px-4 py-2.5 font-mono text-[#64748B]">{truncateHash(e.sha256_hash, 10)}</td>
                     <td className="px-4 py-2.5"><StatusPill status={e.verification_status} /></td>
                     <td className="px-4 py-2.5 text-right">
                       <Button
@@ -148,7 +148,7 @@ export const EvidenceManagementPage: React.FC = () => {
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
             {!selected ? (
-              <p className="text-[#94A3B8]">Select an evidence record to inspect its SHA-256 digest and event trail.</p>
+              <p className="text-[#64748B]">Select an evidence record to inspect its SHA-256 digest and event trail.</p>
             ) : (
               <>
                 <div className="space-y-1.5">
@@ -156,25 +156,25 @@ export const EvidenceManagementPage: React.FC = () => {
                     <span className="font-mono font-bold text-sm">{selected.evidence_code}</span>
                     <StatusPill status={selected.verification_status} />
                   </div>
-                  <p className="text-[#94A3B8]">
-                    Sample: <strong className="text-[#F8FAFC] font-mono">{selected.sample_id}</strong> · Case {selected.case_number}
+                  <p className="text-[#64748B]">
+                    Sample: <strong className="text-[#0F172A] font-mono">{selected.sample_id}</strong> · Case {selected.case_number}
                   </p>
-                  <p className="text-[#94A3B8]">
+                  <p className="text-[#64748B]">
                     Captured: {formatDateTime(selected.original_test_timestamp, user?.timezone)}
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-[#0B1120] border border-[#233554] p-2.5">
-                  <div className="text-[10px] uppercase tracking-wider text-[#94A3B8]">Stored SHA-256 Hash</div>
-                  <div className="font-mono text-[11px] text-[#34D399] break-all mt-1">{selected.sha256_hash}</div>
+                <div className="rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] p-2.5">
+                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">Stored SHA-256 Hash</div>
+                  <div className="font-mono text-[11px] text-[#059669] break-all mt-1">{selected.sha256_hash}</div>
                 </div>
 
                 {verifyResult && (
                   <div
                     className={`rounded-lg border p-2.5 flex items-start gap-2 ${
                       verifyResult.matches
-                        ? "border-[#10B981]/40 bg-[#10B981]/10 text-[#A7F3D0]"
-                        : "border-[#EF4444]/40 bg-[#EF4444]/10 text-[#FECACA]"
+                        ? "border-[#10B981]/40 bg-[#10B981]/10 text-[#065F46]"
+                        : "border-[#EF4444]/40 bg-[#EF4444]/10 text-[#991B1B]"
                     }`}
                   >
                     {verifyResult.matches ? (
@@ -198,29 +198,29 @@ export const EvidenceManagementPage: React.FC = () => {
                 </Button>
 
                 {/* Append-only event history */}
-                <div className="pt-2 border-t border-[#233554]">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-2">
+                <div className="pt-2 border-t border-[#E2E8F0]">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-2">
                     Append-Only Evidence Events
                   </div>
                   <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                     {(selected.events || []).map((ev) => (
-                      <div key={ev.id} className="rounded-md bg-[#0B1120] border border-[#233554] p-2">
+                      <div key={ev.id} className="rounded-md bg-[#FFFFFF] border border-[#E2E8F0] p-2">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono font-semibold text-[#60A5FA]">{ev.event_type}</span>
+                          <span className="font-mono font-semibold text-[#2563EB]">{ev.event_type}</span>
                           <span className="text-[10px] text-[#64748B]">
                             {formatDateTime(ev.created_at, user?.timezone)}
                           </span>
                         </div>
-                        <p className="text-[#CBD5E1] mt-1">{ev.description}</p>
-                        <p className="text-[10px] text-[#94A3B8] mt-0.5">Actor: {ev.actor_name}</p>
+                        <p className="text-[#334155] mt-1">{ev.description}</p>
+                        <p className="text-[10px] text-[#64748B] mt-0.5">Actor: {ev.actor_name}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 {/* Append Correction */}
-                <div className="pt-2 border-t border-[#233554] space-y-2">
-                  <div className="text-[11px] font-semibold text-[#94A3B8]">
+                <div className="pt-2 border-t border-[#E2E8F0] space-y-2">
+                  <div className="text-[11px] font-semibold text-[#64748B]">
                     Append Auditable Correction (Original Preserved)
                   </div>
                   <Textarea
