@@ -50,6 +50,12 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+app.add_middleware(
+    RateLimitMiddleware,
+    max_requests_per_minute=settings.RATE_LIMIT_REQUESTS_PER_MINUTE,
+)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
@@ -57,7 +63,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.add_middleware(RateLimitMiddleware, max_requests_per_minute=settings.RATE_LIMIT_REQUESTS_PER_MINUTE)
 
 app.include_router(auth.router)
 app.include_router(samples_tests.router)
