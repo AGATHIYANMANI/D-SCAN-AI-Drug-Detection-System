@@ -6,6 +6,7 @@ interface AuthContextValue {
   user: User | null;
   loading: boolean;
   login: (username: string, password: string) => Promise<void>;
+  startSession: () => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
@@ -53,6 +54,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(res.data.user);
   };
 
+  const startSession = async () => {
+    const res = await api.post<{ access_token: string; user: User }>("/api/auth/demo-start");
+    localStorage.setItem("dscan_token", res.data.access_token);
+    localStorage.setItem("dscan_user", JSON.stringify(res.data.user));
+    setUser(res.data.user);
+  };
+
   const logout = async () => {
     try {
       await api.post("/api/auth/logout");
@@ -66,7 +74,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshUser }}>
+    <AuthContext.Provider value={{ user, loading, login, startSession, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

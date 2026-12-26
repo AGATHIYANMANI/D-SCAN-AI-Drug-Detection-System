@@ -104,6 +104,60 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
     }
 
 
+@router.post("/api/auth/demo-start")
+def demo_start(request: Request, db: Session = Depends(get_db)):
+    if not settings.DEMO_MODE_ENABLED:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Quick start without credentials is disabled.",
+        )
+
+    user = (
+        db.query(User)
+        .options(joinedload(User.role))
+        .filter(User.username == "admin", User.is_active.is_(True))
+        .first()
+    )
+    if not user:
+        user = (
+            db.query(User)
+            .options(joinedload(User.role))
+            .filter(User.is_active.is_(True))
+            .first()
+        )
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No active demo account available.",
+        )
+
+    user.last_login_at = datetime.now(timezone.utc)
+    token = create_access_token(
+        {
+            "sub": user.id,
+            "username": user.username,
+            "role": user.role.name if user.role else "",
+        }
+    )
+    write_audit_log(
+        db,
+        action="USER_LOGIN",
+        record_type="Auth",
+        user=user,
+        record_id=user.id,
+        action_status="SUCCESS",
+        new_value={"mode": "demo_start"},
+        request=request,
+    )
+    db.commit()
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "expires_in_minutes": settings.ACCESS_TOKEN_EXPIRE_MINUTES,
+        "user": _serialize_user(user),
+    }
+
+
 @router.post("/api/auth/logout")
 def logout(
     request: Request,
